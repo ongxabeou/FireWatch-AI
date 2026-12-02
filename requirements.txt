@@ -1,0 +1,16 @@
+# Core Computer Vision & Scientific Computing (Pinned for Reproducibility)
+numpy==1.26.4
+opencv-python==4.10.0.84
+scipy==1.14.1
+PyYAML==6.0.2
+psutil==7.2.2
+
+# Deep Learning & Object Detection (Install CUDA-matching torch wheel if using NVIDIA GPU)
+torch==2.2.2
+torchvision==0.17.2
+ultralytics==8.3.50
+
+# Hardware Telemetry & Visualization
+nvidia-ml-py==12.560.30
+Pillow==10.4.0
+tqdm==4.67.1

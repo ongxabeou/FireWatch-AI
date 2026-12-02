@@ -1,0 +1,89 @@
+{
+  "dataset_name": "ORBRO_Vina_TestA_A1_Fire_Smoke",
+  "version": "1.0",
+  "annotation_level": "frame_and_event_temporal_segments",
+  "classes": {
+    "0": "fire",
+    "1": "smoke"
+  },
+  "notes": "Initial temporal segment Ground Truth verified visually from ORBRO Video_AI/a1_fire keyframes. Refine exact onset frames if frame-by-frame manual review is performed.",
+  "videos": {
+    "factory1.mp4": {
+      "domain": "fixed_cctv_warehouse",
+      "resolution": [1920, 1080],
+      "fps": 24.0,
+      "total_frames": 193,
+      "distractors": ["yellow_hivis_vests", "glossy_concrete_floor_reflection"],
+      "segments": {
+        "smoke": [[52, 192]],
+        "fire": [[80, 192]]
+      }
+    },
+    "factory2.mp4": {
+      "domain": "fixed_cctv_factory",
+      "resolution": [1920, 1080],
+      "fps": 24.0,
+      "total_frames": 193,
+      "distractors": ["yellow_hivis_vest", "wooden_pallets"],
+      "segments": {
+        "smoke": [[52, 192]],
+        "fire": [[92, 192]]
+      }
+    },
+    "factory3.mp4": {
+      "domain": "fixed_cctv_warehouse",
+      "resolution": [1920, 1080],
+      "fps": 24.0,
+      "total_frames": 361,
+      "distractors": ["stationary_orange_hivis_jacket", "yellow_helmet", "glossy_floor"],
+      "segments": {
+        "smoke": [[265, 360]],
+        "fire": [[272, 360]]
+      }
+    },
+    "phone1.mp4": {
+      "domain": "handheld_outdoor_portrait",
+      "resolution": [1080, 1920],
+      "fps": 30.0,
+      "total_frames": 1568,
+      "distractors": ["yellow_black_safety_bollards", "yellow_floor_markings"],
+      "segments": {
+        "smoke": [[0, 1567]],
+        "fire": [[0, 1450]]
+      }
+    },
+    "phone2.mp4": {
+      "domain": "handheld_garage_portrait",
+      "resolution": [1080, 1920],
+      "fps": 30.0,
+      "total_frames": 2779,
+      "distractors": ["yellow_black_safety_bollards", "camera_shake", "wind_blown_flame"],
+      "segments": {
+        "smoke": [[0, 2778]],
+        "fire": [[540, 2778]]
+      }
+    },
+    "phone3.mp4": {
+      "domain": "handheld_outdoor_portrait",
+      "resolution": [1080, 1920],
+      "fps": 30.0,
+      "total_frames": 3287,
+      "distractors": ["yellow_korean_license_plate", "camera_shake", "tiny_ignition_flame"],
+      "segments": {
+        "smoke": [[320, 3286]],
+        "fire": [[280, 3286]]
+      }
+    },
+    "phone4.mp4": {
+      "domain": "handheld_outdoor_portrait_smoke_only",
+      "resolution": [1080, 1920],
+      "fps": 29.99,
+      "total_frames": 858,
+      "distractors": ["yellow_black_safety_bollards", "low_contrast_white_smoke_on_gray_concrete"],
+      "segments": {
+        "smoke": [[0, 857]],
+        "fire": []
+      }
+    }
+  }
+}

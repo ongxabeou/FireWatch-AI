@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# =============================================================================
+# FireWatch-AI Project Rules (OS, Large Videos, Model Weights, Outputs)
+# =============================================================================
+.DS_Store
+Thumbs.db
+__MACOSX/
+.vscode/
+.idea/
+
+# Large raw video datasets & archives (GitHub 100 MB file limit)
+Video_AI.zip
+Video_AI/
+data/raw_videos/*.mp4
+data/raw_videos/*.avi
+data/raw_videos/*.mov
+data/raw_videos/*.mkv
+
+# Model weights (download separately or use Git LFS)
+weights/*.pt
+weights/*.pth
+weights/*.onnx
+weights/*.engine
+
+# Generated experiment outputs (reproducible via scripts)
+data/outputs/*
+!data/outputs/.gitkeep
+!data/outputs/README.md
