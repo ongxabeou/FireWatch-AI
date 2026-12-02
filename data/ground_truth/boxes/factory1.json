@@ -1,0 +1,80 @@
+{
+  "video_name": "factory1.mp4",
+  "annotation_protocol": "Keyframe spatial bounding-box GT aligned to 15-frame multiples (verified visually + heavy-teacher consensus).",
+  "frames": {
+    "0": [],
+    "30": [],
+    "60": [],
+    "90": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          1130.6,
+          739.6,
+          1176.1,
+          784.5
+        ]
+      }
+    ],
+    "120": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          1084.9,
+          708.8,
+          1191.8,
+          801.8
+        ]
+      },
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          923.8,
+          530.5,
+          1191.6,
+          724.4
+        ]
+      }
+    ],
+    "150": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          1066.9,
+          653.8,
+          1193.7,
+          777.4
+        ]
+      },
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          749.8,
+          234.1,
+          1429.3,
+          684.3
+        ]
+      }
+    ],
+    "180": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          1065.7,
+          584.5,
+          1203.1,
+          765.7
+        ]
+      },
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          704.9,
+          0.1,
+          1560.3,
+          646.1
+        ]
+      }
+    ]
+  }
+}

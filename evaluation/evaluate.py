@@ -268,6 +268,8 @@ def evaluate_box_level_map(
             pred_by_frame = {int(r["frame_idx"]): r["detections"] for r in vpred.get("frames", [])}
             for fidx_str, gt_boxes in box_gt.get("frames", {}).items():
                 fidx = int(fidx_str)
+                if fidx not in pred_by_frame:
+                    continue
                 cls_gts = [
                     {"bbox": tuple(b["bbox_xyxy"]), "matched": False}
                     for b in gt_boxes
@@ -338,6 +340,7 @@ def format_markdown_summary(report: Dict[str, Any]) -> str:
     meta = report["experiment"]
     ov = report["temporal_evaluation"]["overall_frame_level"]
     kpi = report["temporal_evaluation"]["service_kpis"]
+    box_ev = report.get("box_level_evaluation")
     bench = report.get("benchmark")
 
     lines = [
@@ -357,6 +360,27 @@ def format_markdown_summary(report: Dict[str, Any]) -> str:
             f"| **{cls_name}** | {r['tp']} | {r['fp']} | {r['fn']} | "
             f"{r['precision']:.4f} | {r['recall']:.4f} | {r['f1']:.4f} |"
         )
+
+    if box_ev:
+        lines.extend(
+            [
+                "",
+                f"## 1b. Spatial Bounding-Box Localization Metrics (`mAP@{box_ev['iou_threshold']:.2f}` = `{box_ev['mAP']:.4f}`)",
+                "",
+                "| Class / Criterion | GT Boxes | TP | FP | FN | Precision | Recall | F1-Score | AP |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+            ]
+        )
+        for label, key in [
+            (f"fire (IoU>={box_ev['fire']['iou_threshold']:.2f})", "fire"),
+            (f"smoke (IoU>={box_ev['smoke']['iou_threshold']:.2f})", "smoke"),
+            (f"smoke_aux (IoU>={box_ev['smoke_aux_low_iou']['iou_threshold']:.2f})", "smoke_aux_low_iou"),
+        ]:
+            br = box_ev[key]
+            lines.append(
+                f"| **{label}** | {br['total_gt_boxes']} | {br['tp']} | {br['fp']} | {br['fn']} | "
+                f"{br['precision']:.4f} | {br['recall']:.4f} | {br['f1']:.4f} | {br['ap']:.4f} |"
+            )
 
     lines.extend(
         [
@@ -405,6 +429,22 @@ def format_markdown_summary(report: Dict[str, Any]) -> str:
                 f"- **Basis:** {proj.get('basis')}",
             ]
         )
+        if "estimated_inference_ms_range" in proj:
+            ms_lo, ms_hi = proj["estimated_inference_ms_range"]
+            fps_lo, fps_hi = proj["estimated_inference_fps_range"]
+            lines.append(
+                f"- **Projected Inference Latency / Throughput:** `{ms_lo}–{ms_hi} ms` (`{fps_lo}–{fps_hi} FPS`)"
+            )
+            lines.append(
+                f"- **Projected End-to-End Single-Stream Throughput (Conservative):** `{proj['estimated_e2e_fps_conservative']} FPS`"
+            )
+        elif "estimated_inference_ms" in proj:
+            lines.append(
+                f"- **Projected Inference Latency / Throughput:** `{proj['estimated_inference_ms']} ms` (`{proj['estimated_inference_fps']} FPS`)"
+            )
+            lines.append(
+                f"- **Projected End-to-End Single-Stream Throughput:** `{proj['estimated_e2e_fps_single_stream']} FPS`"
+            )
 
     return "\n".join(lines) + "\n"
 

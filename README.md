@@ -1,169 +1,151 @@
 # FireWatch-AI — Real-Time Fire & Smoke Detection Pipeline
 
 > **[ORBRO Vina] AI Engineer Test A (2026.11) — Task A1: Improving Fire & Smoke Detection Performance**
+>
+> 📄 **Báo cáo kỹ thuật chính thức (Mục 4 & 5.A1):** Xem trực tiếp tại **[`REPORT.md`](REPORT.md)**
 
-[![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
-[![PyTorch 2.2](https://img.shields.io/badge/PyTorch-2.2-ee4c2c.svg)](https://pytorch.org/)
-[![OpenCV 4.10](https://img.shields.io/badge/OpenCV-4.10-green.svg)](https://opencv.org/)
-[![Reproducible](https://img.shields.io/badge/Benchmark-Reproducible-brightgreen.svg)](#3-tái-lập-kết-quả-nhanh-trong-12-câu-lệnh-reproducible-quickstart)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11.15-blue.svg)](https://www.python.org/)
+[![PyTorch 2.2](https://img.shields.io/badge/PyTorch-2.2.2-ee4c2c.svg)](https://pytorch.org/)
+[![OpenCV 4.10](https://img.shields.io/badge/OpenCV-4.10.0-green.svg)](https://opencv.org/)
+[![Reproducible](https://img.shields.io/badge/Benchmark-Reproducible-brightgreen.svg)](#3-tái-lập-kết-quả-nhanh-reproducible-quickstart)
 
 ---
 
 ## English Executive Summary
 
-This repository contains the modular, production-ready engineering implementation and technical documentation for **[ORBRO Vina] AI Engineer Test A (2026.11)**, focused on **Task A1: Improving Fire and Smoke Detection Performance**.
+This repository contains the modular, production-ready engineering implementation, automated benchmarking suite, and technical report (**[`REPORT.md`](REPORT.md)**) for **[ORBRO Vina] AI Engineer Test A (2026.11)**, addressing **Task A1: Improving Fire and Smoke Detection Performance**.
 
-Based on a systematic survey of all 18 sample videos in `Video_AI.zip`, **Task A1 (`a1_fire`)** was chosen as the most well-defined and operationally realistic benchmark, covering **7 videos (9,239 frames, 314.23s)** across fixed industrial warehouse CCTV (`factory1–3.mp4`, 1920×1080 H.264) and handheld field recordings (`phone1–4.mp4`, 1080×1920 HEVC). Our solution pairs **YOLOv11s** (selected over YOLOv8n and RT-DETR-l) with a lightweight, configurable post-processing pipeline—**Class-Aware Soft-NMS**, **Static-Distractor Flicker & YCbCr Chromaticity Filtering**, **Dual-Threshold Hysteresis**, and **K-of-N Temporal Persistence with EMA Confidence Smoothing**—to eliminate false alarms from static orange/yellow industrial distractors (hi-vis vests, safety bollards, license plates) while improving recall on thin low-contrast smoke and wind-flickering flames. All inference, accuracy evaluation (Precision, Recall, F1, mAP@0.5, FAR/min, Time-to-Detect), hardware telemetry (FPS, GPU VRAM, GPU Utilization, System RAM, RTX 3080 Ti Roofline projection), and FP/FN failure-case extraction are fully reproducible via 1–2 CLI commands.
+Across all 7 videos (`9,239 frames`, `314.23s`) in `Video_AI/a1_fire/`—spanning fixed 1080p warehouse CCTV (`factory1–3.mp4`, H.264, 24 FPS) and handheld portrait field recordings (`phone1–4.mp4`, HEVC, 30 FPS)—we benchmarked **YOLOv8n** (`3.01M` params), **YOLOv11s** (`9.43M` params), and **RT-DETR-l** (`32.81M` params) alongside a classical **OpenCV YCbCr+Motion** baseline in an isolated `.venv`. Our proposed **`YOLOv11s` + 4-Stage Post-Processing Pipeline** (*Class-Aware Soft-NMS, Incandescent/YCbCr/Flicker Heuristics, Dual-Threshold Hysteresis, and Stride-Aware K-of-N Temporal Persistence with `static_streak` De-Confirmation*) **cuts normal-segment false alarm events by `69.6%` (`23 → 7` events, `33.55 → 10.21/min`)**, boosts `factory3.mp4` orange-vest trap Fire Precision from **`0.35 → 0.89`**, improves `phone4.mp4` low-contrast smoke Recall by **`+52.2%` (`0.23 → 0.35`, `0` fire FPs)**, and raises overall **Fire F1 to `0.9318`** (`~300.9 FPS` conservative single-stream projection on `Core i9 Gen 12 + RTX 3080 Ti`).
+
+![Ablation Metrics Summary](docs/assets/ablation_metrics_chart.png)
 
 ---
 
 ## 1. Cấu Trúc Dự Án (Project Structure)
 
 ```text
-ORBRO-Vina/
-├── configs/
-│   └── config.yaml                 # Cấu hình tập trung: paths, model presets, thresholds, post-processing, hardware
-├── data/
-│   ├── raw_videos/                 # 7 video gốc từ ORBRO Video_AI/a1_fire/ (factory1-3, phone1-4)
-│   ├── ground_truth/
-│   │   ├── annotations.json        # Nhãn GT phân đoạn sự kiện (fire/smoke) cho toàn bộ 7 video
-│   │   └── boxes/                  # (Tùy chọn) Nhãn Bounding-Box JSON để đo thêm mAP@0.50 & Recall_smoke@0.30
-│   └── outputs/                    # Lưu predictions.json, benchmark.json, eval_summary.md, demo video & failure cases
-├── docs/                           # Bộ 5 tài liệu kỹ thuật chuẩn mực
-│   ├── PROJECT_OVERVIEW.md         # Phân tích bài toán A1, khảo sát 18 video, kiến trúc pipeline, so sánh 3 model
-│   ├── EVALUATION_METRICS.md       # Quy chuẩn GT, công thức P/R/F1/mAP/FAR/TTD/FPS/VRAM, quy đổi RTX 3080 Ti
-│   ├── IMPROVEMENT_STRATEGY.md     # Chiến lược cải thiện & bảng phân tích trade-off chi phí / độ trễ / độ chính xác
-│   ├── AI_LOG_TEMPLATE.md          # Nhật ký sử dụng AI (5+ hội thoại + xác thực thủ công) & AI Retrospective (300-500 từ)
-│   └── REFERENCES.md               # Danh mục nguồn trích dẫn công khai (Paper, GitHub, Dataset, Hardware Specs)
-├── src/
-│   ├── __init__.py
-│   ├── dataset.py                  # VideoStreamLoader (H.264/HEVC), aspect-aware letterbox preprocessing
-│   ├── models/
-│   │   ├── __init__.py
-│   │   ├── base.py                 # Interface BaseDetector & Detection dataclass
-│   │   └── yolo_detector.py        # UltralyticsFireDetector (YOLOv8/YOLOv11/RT-DETR) + OpenCVBaselineDetector
-│   ├── postprocessing/
-│   │   ├── __init__.py
-│   │   ├── heuristics.py           # Class-Aware Soft-NMS, Static-Distractor Flicker & YCbCr Filter
-│   │   ├── temporal_filter.py      # Dual-Threshold Hysteresis, K-of-N Temporal Persistence & EMA Smoothing
-│   │   └── pipeline.py             # Composable PostProcessingPipeline (bật/tắt Baseline vs Improved)
-│   └── utils/
-│       ├── __init__.py
-│       ├── benchmark.py            # Đo FPS, Latency P95/P99, Peak VRAM (PyTorch/NVML), GPU Util%, RAM RSS, RTX 3080 Ti projection
-│       ├── config.py               # Load YAML, apply model presets, deterministic seeding
-│       └── visualization.py        # Vẽ bounding box, HUD trạng thái cảnh báo, ghép ảnh montage FP/FN
-├── evaluation/
-│   ├── __init__.py
-│   ├── evaluate.py                 # Script đánh giá tổng hợp Precision, Recall, F1, mAP, FAR, TTD, FPS, VRAM
-│   └── visualize_failures.py       # Tự động trích xuất và xuất montage ảnh các ca lỗi FP / FN
-├── main.py                         # Entrypoint chạy inference & xuất video demo
+FireWatch-AI/
+├── REPORT.md                       # Báo cáo kỹ thuật chính thức (Mục 4 & 5.A1, kèm English Abstract)
+├── README.md                       # Hướng dẫn cài đặt môi trường (.venv), cấu trúc & tái lập kết quả
+├── requirement.md                  # Đề bài gốc của ORBRO Vina
 ├── requirements.txt                # Danh sách dependencies cố định phiên bản (pinned versions)
-├── README.md                       # Tài liệu hướng dẫn cài đặt & tái lập kết quả
-└── requirement.md                  # Đề bài gốc của ORBRO Vina
+├── main.py                         # Entrypoint chạy suy luận & xuất video demo có HUD cảnh báo
+├── configs/
+│   └── config.yaml                 # Cấu hình tập trung: paths, model presets, thresholds, heuristics, hardware
+├── scripts/
+│   └── download_weights.py         # Tải tự động & kiểm chứng SHA-256 cho 3 trọng số công khai (YOLOv8n/11s/RT-DETR-l)
+├── data/
+│   ├── raw_videos/                 # Đặt 7 video gốc từ Video_AI/a1_fire/ (factory1-3, phone1-4)
+│   ├── ground_truth/
+│   │   ├── annotations.json        # Nhãn GT phân đoạn sự kiện (fire/smoke) đã rà soát thủ công cho 7 video
+│   │   └── boxes/                  # 50 keyframes Spatial Bounding-Box GT (36 fire + 20 smoke boxes) đo mAP@0.50
+│   └── outputs/                    # Lưu benchmark.json, eval_report.json, eval_summary.md & failure cases
+├── docs/
+│   ├── assets/                     # Biểu đồ thực nghiệm & ảnh đối chiếu trực quan trước/sau cải thiện
+│   ├── PROJECT_OVERVIEW.md         # Khảo sát 18 video, kiến trúc hệ thống, phân tích 3 mô hình ứng viên
+│   ├── EVALUATION_METRICS.md       # Quy chuẩn GT kép, công thức P/R/F1/mAP/FAR/TTD & Roofline RTX 3080 Ti
+│   ├── IMPROVEMENT_STRATEGY.md     # Chiến lược hậu xử lý & bảng đánh đổi Chi phí / Thời gian / Hiệu quả
+│   ├── AI_LOG_TEMPLATE.md          # Nhật ký sử dụng AI (6 hội thoại + kiểm chứng thực tế) & AI Retrospective
+│   └── REFERENCES.md               # Danh mục 19 nguồn trích dẫn công khai (Papers, Checkpoints, Datasets, Specs)
+├── src/
+│   ├── dataset.py                  # VideoStreamLoader (H.264/HEVC), aspect-aware letterbox preprocessing
+│   ├── models/                     # BaseDetector, UltralyticsFireDetector (YOLOv8/11/RT-DETR) & OpenCVBaseline
+│   ├── postprocessing/             # Soft-NMS, Incandescent/Flicker/YCbCr Heuristics, K-of-N Hysteresis + EMA
+│   └── utils/                      # BenchmarkTracker (FPS, P95/P99, VRAM, RAM, Roofline), Config & HUD Visualizer
+└── evaluation/
+    ├── evaluate.py                 # Đánh giá tổng hợp Frame-level & Box-level (P, R, F1, mAP@0.50, FAR, TTD, FPS)
+    └── visualize_failures.py       # Tự động trích xuất ảnh & ghép lưới montage các ca lỗi FP / FN
 ```
 
 ---
 
-## 2. Cài Đặt Môi Trường (Environment Setup)
+## 2. Cài Đặt Môi Trường Tái Lập (`.venv` Setup)
 
-### Yêu cầu hệ thống khuyến nghị
-- **OS:** Windows 10/11 hoặc Ubuntu 20.04/22.04
-- **Python:** `3.10` hoặc `3.11` *(đã kiểm thử trên Python 3.11.15)*
-- **GPU (Khuyến nghị):** NVIDIA GPU hỗ trợ CUDA 11.8 / 12.1 (cấu hình chuẩn tham chiếu: Intel Core i9 Gen 12 + RTX 3080 Ti 12GB). Hệ thống vẫn chạy đầy đủ ở chế độ CPU-only fallback.
+### Môi trường đã kiểm thử thực tế (`[MEASURED]`)
+- **OS:** Windows 11 (`10.0.26300`, 64-bit) *(tương thích đầy đủ Ubuntu 20.04/22.04)*
+- **CPU / RAM:** `11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz` (4 cores / 8 threads), `15.73 GB RAM`
+- **Python:** `3.11.15` (cô lập hoàn toàn trong `.venv`)
 
-### Bước 1: Clone repository, tạo môi trường ảo & cài đặt dependencies
-```bash
+### Bước 1: Tạo `.venv` riêng cho dự án & cài đặt thư viện
+```powershell
 git clone https://github.com/ongxabeou/FireWatch-AI.git
 cd FireWatch-AI
 
 python -m venv .venv
 
-# Windows (PowerShell)
+# Kích hoạt môi trường ảo trên Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
+# (Hoặc trên Linux/macOS: source .venv/bin/activate)
 
-# Linux / macOS
-# source .venv/bin/activate
-
-pip install --upgrade pip
 pip install -r requirements.txt
 ```
-> **Lưu ý cho máy có NVIDIA GPU:** Để sử dụng PyTorch CUDA thay vì bản CPU, cài PyTorch khớp phiên bản CUDA trước:
+> **Lưu ý cho máy có NVIDIA GPU:** Để chạy với CUDA FP16 thay vì bản CPU, cài đặt wheel PyTorch tương ứng trước khi chạy:
 > ```bash
 > pip install torch==2.2.2 torchvision==0.17.2 --index-url https://download.pytorch.org/whl/cu121
 > ```
 
-### Bước 2: Chuẩn bị Dữ liệu & Model Weights
-- **Dữ liệu video ORBRO:** 7 video thuộc `Video_AI.zip -> Video_AI/a1_fire/` đã được đặt sẵn trong `data/raw_videos/` (`factory1–3.mp4`, `phone1–4.mp4`).
-- **Pretrained Fire/Smoke Weights (khi chạy Ultralytics YOLO/RT-DETR):**
-  Đặt file trọng số đã fine-tune trên D-Fire / FASDD (2 lớp `fire`, `smoke`) vào thư mục `weights/`:
-  - `weights/yolov8n_fire_smoke.pt` *(Baseline)*
-  - `weights/yolo11s_fire_smoke.pt` *(Proposed)*
-  - `weights/rtdetr_l_fire_smoke.pt` *(Optional Transformer candidate)*
-  *(Hoặc truyền đường dẫn bất kỳ qua tham số `--weights path/to/best.pt`).*
-
----
-
-## 3. Tái Lập Kết Quả Nhanh Trong 1–2 Câu Lệnh (Reproducible Quickstart)
-
-### Cách A: Chạy toàn bộ suy luận + đánh giá + trích xuất lỗi với mô hình Đề xuất (`YOLOv11s`)
-```bash
-# Lệnh 1: Chạy suy luận & đo lường đầy đủ (Precision, Recall, F1, FAR, TTD, FPS, VRAM, RAM)
-python evaluation/evaluate.py --config configs/config.yaml --preset yolo11s_improved --weights weights/yolo11s_fire_smoke.pt
-
-# Lệnh 2: Tự động trích xuất ảnh và montage các trường hợp lỗi False Positive (FP) & False Negative (FN)
-python evaluation/visualize_failures.py --predictions data/outputs/yolo11s_improved/predictions.json
-```
-
-### Cách B: So sánh đối chứng Baseline vs. Improved (Ablation Study)
-```bash
-# 1. Baseline (YOLOv8n đơn khung hình, không post-processing)
-python evaluation/evaluate.py --preset yolov8n --weights weights/yolov8n_fire_smoke.pt
-
-# 2. YOLOv11s đơn khung hình (chưa bật temporal/heuristic filter)
-python evaluation/evaluate.py --preset yolo11s_raw --weights weights/yolo11s_fire_smoke.pt
-
-# 3. YOLOv11s + Full Post-Processing (Soft-NMS + Static Flicker Filter + K-of-N Hysteresis)
-python evaluation/evaluate.py --preset yolo11s_improved --weights weights/yolo11s_fire_smoke.pt
-```
-
-### Cách C: Kiểm thử nhanh không cần tải Weights / Không cần GPU (Zero-Weight Verification)
-Cho phép người chấm kiểm chứng ngay tính chạy được (end-to-end reproducibility) trên bất kỳ máy CPU nào bằng bộ phát hiện cổ điển `opencv_baseline`:
-```bash
-# Lệnh 1: Chạy suy luận + đánh giá định lượng trên 7 video ORBRO (stride=5 để chạy nhanh)
-python evaluation/evaluate.py --preset opencv_baseline --stride 5 --run-name demo_opencv_improved
-
-# Lệnh 2: Xuất ảnh & montage các ca lỗi FP/FN
-python evaluation/visualize_failures.py --predictions data/outputs/demo_opencv_improved/predictions.json
-```
-
-### Xuất Video Demo có Bounding Box & HUD Cảnh Báo
-```bash
-python main.py --preset yolo11s_improved --weights weights/yolo11s_fire_smoke.pt --save-video
-# Video kết quả được lưu tại: data/outputs/yolo11s_improved/videos/
+### Bước 2: Chuẩn bị Video & Tải tự động Model Weights (có kiểm chứng `SHA-256`)
+1. Giải nén 7 video trong `Video_AI.zip -> Video_AI/a1_fire/*.mp4` vào thư mục `data/raw_videos/`.
+2. Chạy lệnh tải tự động 3 bộ trọng số công khai (`YOLOv8n`, `YOLOv11s`, `RT-DETR-l`) về `weights/`:
+```powershell
+python scripts/download_weights.py
 ```
 
 ---
 
-## 4. Đầu Ra Của Quy Trình Đo Lường (Benchmark Artifacts)
+## 3. Tái Lập Kết Quả Nhanh (Reproducible Quickstart)
 
-Sau mỗi lần chạy `evaluation/evaluate.py` và `evaluation/visualize_failures.py`, thư mục `data/outputs/<run_name>/` tự động lưu đầy đủ bằng chứng kiểm chứng:
+### Chạy mô hình đề xuất (`Exp-3: YOLOv11s + Full Post-Processing`) & Xuất ảnh lỗi FP/FN
+```powershell
+# Lệnh 1: Suy luận + đo lường toàn diện trên cả 7 video (stride=5 ~ 5-6 FPS chuẩn giám sát CCTV)
+python evaluation/evaluate.py --preset yolo11s_improved --stride 5 --run-name exp3_yolo11s_improved
 
-| Tệp đầu ra | Nội dung |
-| :--- | :--- |
-| `predictions.json` | Dự đoán từng frame (`bbox_xyxy`, `confidence`, `class_name`, `track_id`, metadata flicker/hits). |
-| `benchmark.json` | Toàn bộ thông số phần cứng thực đo (`[MEASURED]`): Inference FPS, End-to-End FPS, Latency (mean/P95/P99), Peak RAM RSS, PyTorch/NVML Peak GPU VRAM, GPU Util %, và bảng dự phóng Roofline sang RTX 3080 Ti (`[ESTIMATED]`). |
-| `eval_report.json` | Kết quả định lượng chi tiết: Frame-level TP/FP/FN/Precision/Recall/F1, FAR (events/min), Mean Time-to-Detect (TTD), per-video breakdown, và Box-level mAP@0.50 (nếu có GT boxes). |
-| `eval_summary.md` | Bảng tổng hợp Markdown sẵn sàng đưa vào báo cáo. |
-| `failure_cases/FP/` & `FN/` | Ảnh chụp chi tiết từng frame lỗi kèm HUD giải thích ngữ cảnh nhiễu. |
-| `failure_cases/fp_montage.jpg` & `fn_montage.jpg` | Ảnh lưới tổng hợp trực quan các ca False Positive và False Negative tiêu biểu. |
+# Lệnh 2: Tự động trích xuất ảnh chi tiết và ghép lưới montage các ca lỗi FP / FN
+python evaluation/visualize_failures.py --predictions data/outputs/exp3_yolo11s_improved/predictions.json
+```
+
+### Tái lập trọn bộ 5 thực nghiệm đối chứng (Ablation & Model Comparison)
+```powershell
+# Exp-0: Classical OpenCV YCbCr + Motion Baseline
+python evaluation/evaluate.py --preset opencv_baseline --disable-postprocessing --stride 5 --run-name exp0_opencv_baseline
+
+# Exp-1: Candidate 1 — YOLOv8n Single-Frame Baseline (3.01M params)
+python evaluation/evaluate.py --preset yolov8n --stride 5 --run-name exp1_yolov8n_baseline
+
+# Exp-2: Candidate 2 — YOLOv11s Raw Single-Frame (9.43M params, trước cải thiện)
+python evaluation/evaluate.py --preset yolo11s_raw --stride 5 --run-name exp2_yolo11s_raw
+
+# Exp-3: Proposed — YOLOv11s + 4-Stage Post-Processing (sau cải thiện)
+python evaluation/evaluate.py --preset yolo11s_improved --stride 5 --run-name exp3_yolo11s_improved
+
+# Exp-4: Candidate 3 — RT-DETR-l Transformer Comparator (32.81M params)
+python evaluation/evaluate.py --preset rtdetr_l --disable-postprocessing --stride 15 --run-name exp4_rtdetr_l
+```
+
+### Xuất Video Demo có Bounding Box, Track ID & HUD Cảnh Báo
+```powershell
+python main.py --preset yolo11s_improved --source data/raw_videos/factory3.mp4 --stride 3 --save-video --run-name demo_factory3_yolo11s_improved
+```
 
 ---
 
-## 5. Tài Liệu Dự Án Chi Tiết (`docs/`)
+## 4. Tóm Tắt Kết Quả Thực Đo Trên Máy Test (`[MEASURED]`)
 
-Toàn bộ phân tích kỹ thuật, căn cứ chọn mô hình, công thức đo lường, chiến lược cải thiện, nhật ký AI và nguồn trích dẫn được trình bày chi tiết tại:
-1. [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md) — Khảo sát dữ liệu ORBRO, chọn bài toán A1, kiến trúc pipeline, so sánh YOLOv8n vs YOLOv11s vs RT-DETR-l.
-2. [`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md) — Quy chuẩn GT, IoU/Confidence threshold, công thức tính & mô hình quy đổi hiệu năng RTX 3080 Ti.
-3. [`docs/IMPROVEMENT_STRATEGY.md`](docs/IMPROVEMENT_STRATEGY.md) — Chiến lược hậu xử lý & fine-tuning, bảng đánh đổi Chi phí / Thời gian / Độ trễ / Độ chính xác.
-4. [`docs/AI_LOG_TEMPLATE.md`](docs/AI_LOG_TEMPLATE.md) — Nhật ký sử dụng AI (5+ hội thoại chính + xác thực thủ công) và AI Retrospective (300–500 từ).
-5. [`docs/REFERENCES.md`](docs/REFERENCES.md) — Danh sách đầy đủ nguồn công khai kèm URL và ngày truy cập.
+| Thực nghiệm | Fire F1 | Smoke F1 | Any-Hazard F1 | Box `mAP@0.50` | Normal FAR (`/min`) | CPU Inf. FPS | Peak RAM |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Exp-0: OpenCV Baseline`** | `0.9289`* | `0.8750`* | `0.9502`* | `0.0065` | `10.21` (`7` ev) | `108.65` | `312.1 MB` |
+| **`Exp-1: YOLOv8n Baseline`** | `0.2548` | `0.0715` | `0.2359` | `0.3616` | `13.13` (`9` ev) | `11.71` | `468.9 MB` |
+| **`Exp-2: YOLOv11s Raw`** | `0.8837` | `0.1652` | `0.8612` | `0.6271` | `33.55` (`23` ev) | `5.13` | `568.8 MB` |
+| **`Exp-3: YOLOv11s Improved`** | **`0.9318`** | `0.2219` | **`0.9100`** | `0.5501` | **`10.21` (`-69.6%`)** | `4.61` | `575.5 MB` |
+| **`Exp-4: RT-DETR-l`** | `0.9629` | `0.2270` | `0.9397` | `0.7698` | `7.19` (`5` ev) | `0.97` | `766.2 MB` |
+
+---
+
+## 5. Danh Mục Tài Liệu Nộp Bài (Submission Index)
+
+1. **[`REPORT.md`](REPORT.md)** — Báo cáo kỹ thuật chính (Mục 4 & 5.A1, kèm English Abstract, bảng kết quả & hình ảnh lỗi).
+2. **[`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md)** — Phân tích chi tiết 18 video mẫu và kiến trúc pipeline 5 tầng.
+3. **[`docs/EVALUATION_METRICS.md`](docs/EVALUATION_METRICS.md)** — Tiêu chuẩn Ground Truth kép, công thức đo & mô hình quy đổi RTX 3080 Ti.
+4. **[`docs/IMPROVEMENT_STRATEGY.md`](docs/IMPROVEMENT_STRATEGY.md)** — Chiến lược hậu xử lý vật lý/thời gian & kế hoạch cải thiện tiếp theo.
+5. **[`docs/AI_LOG_TEMPLATE.md`](docs/AI_LOG_TEMPLATE.md)** — Nhật ký 6 hội thoại AI chính, nội dung tự kiểm chứng & AI Retrospective (~425 từ).
+6. **[`docs/REFERENCES.md`](docs/REFERENCES.md)** — Danh sách nguồn trích dẫn công khai kèm URL, mã `SHA-256` và ngày truy cập.

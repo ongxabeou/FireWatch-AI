@@ -1,12 +1,12 @@
 {
   "dataset_name": "ORBRO_Vina_TestA_A1_Fire_Smoke",
-  "version": "1.0",
+  "version": "1.1",
   "annotation_level": "frame_and_event_temporal_segments",
   "classes": {
     "0": "fire",
     "1": "smoke"
   },
-  "notes": "Initial temporal segment Ground Truth verified visually from ORBRO Video_AI/a1_fire keyframes. Refine exact onset frames if frame-by-frame manual review is performed.",
+  "notes": "Frame-level temporal Ground Truth manually verified via dense keyframe contact sheets across all 7 ORBRO Video_AI/a1_fire videos (including early-flame presence in phone2.mp4 [0..2778] and camera pan-away gap in phone3.mp4 [346..839]).",
   "videos": {
     "factory1.mp4": {
       "domain": "fixed_cctv_warehouse",
@@ -60,7 +60,7 @@
       "distractors": ["yellow_black_safety_bollards", "camera_shake", "wind_blown_flame"],
       "segments": {
         "smoke": [[0, 2778]],
-        "fire": [[540, 2778]]
+        "fire": [[0, 2778]]
       }
     },
     "phone3.mp4": {
@@ -68,10 +68,10 @@
       "resolution": [1080, 1920],
       "fps": 30.0,
       "total_frames": 3287,
-      "distractors": ["yellow_korean_license_plate", "camera_shake", "tiny_ignition_flame"],
+      "distractors": ["yellow_korean_license_plate", "camera_shake", "tiny_ignition_flame", "camera_pan_away_346_839"],
       "segments": {
-        "smoke": [[320, 3286]],
-        "fire": [[280, 3286]]
+        "smoke": [[840, 3286]],
+        "fire": [[275, 345], [840, 3286]]
       }
     },
     "phone4.mp4": {

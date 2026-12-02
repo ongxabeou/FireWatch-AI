@@ -4,6 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+import os
+
+# Ensure Ultralytics & Matplotlib cache/settings live inside the workspace (.cache/)
+# so inference runs cleanly in restricted sandboxes, CI runners, and Docker containers.
+_LOCAL_CACHE = Path(__file__).resolve().parents[2] / ".cache"
+os.environ.setdefault("YOLO_CONFIG_DIR", str(_LOCAL_CACHE / "ultralytics"))
+os.environ.setdefault("MPLCONFIGDIR", str(_LOCAL_CACHE / "matplotlib"))
+os.environ.setdefault("YOLO_OFFLINE", "true")
 
 import cv2
 import numpy as np

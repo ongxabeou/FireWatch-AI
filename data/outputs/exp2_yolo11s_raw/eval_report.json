@@ -1,0 +1,389 @@
+{
+  "experiment": {
+    "run_name": "exp2_yolo11s_raw",
+    "model_name": "yolo11s",
+    "backend": "ultralytics",
+    "device": "cpu",
+    "postprocessing_enabled": false,
+    "ground_truth_file": "data\\ground_truth\\annotations.json",
+    "iou_threshold": 0.5
+  },
+  "temporal_evaluation": {
+    "overall_frame_level": {
+      "fire": {
+        "tp": 1231,
+        "fp": 142,
+        "fn": 182,
+        "precision": 0.8966,
+        "recall": 0.8712,
+        "f1": 0.8837
+      },
+      "smoke": {
+        "tp": 145,
+        "fp": 2,
+        "fn": 1463,
+        "precision": 0.9864,
+        "recall": 0.0902,
+        "f1": 0.1652
+      },
+      "any_hazard": {
+        "tp": 1315,
+        "fp": 116,
+        "fn": 308,
+        "precision": 0.9189,
+        "recall": 0.8102,
+        "f1": 0.8612
+      }
+    },
+    "service_kpis": {
+      "total_normal_duration_sec": 41.13,
+      "fp_frames_in_normal": 116,
+      "fp_events_in_normal": 23,
+      "far_events_per_min": 33.553,
+      "mean_ttd_fire_sec": 0.448,
+      "mean_ttd_smoke_sec": 2.0
+    },
+    "per_video": {
+      "factory1.mp4": {
+        "domain": "fixed_cctv_warehouse",
+        "frames_evaluated": 39,
+        "fire": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.8261,
+          "f1": 0.9048
+        },
+        "smoke": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.4643,
+          "f1": 0.6341
+        },
+        "any_hazard": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.6786,
+          "f1": 0.8085
+        },
+        "normal_duration_sec": 2.29,
+        "fp_events_in_normal": 0,
+        "ttd_fire_sec": 0.625,
+        "ttd_smoke_sec": 3.25
+      },
+      "factory2.mp4": {
+        "domain": "fixed_cctv_factory",
+        "frames_evaluated": 39,
+        "fire": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474
+        },
+        "smoke": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8929,
+          "f1": 0.9434
+        },
+        "any_hazard": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8929,
+          "f1": 0.9434
+        },
+        "normal_duration_sec": 2.29,
+        "fp_events_in_normal": 0,
+        "ttd_fire_sec": 0.542,
+        "ttd_smoke_sec": 0.75
+      },
+      "factory3.mp4": {
+        "domain": "fixed_cctv_warehouse",
+        "frames_evaluated": 73,
+        "fire": {
+          "tp": 18,
+          "fp": 34,
+          "fn": 0,
+          "precision": 0.3462,
+          "recall": 1.0,
+          "f1": 0.5143
+        },
+        "smoke": {
+          "tp": 15,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.9375,
+          "recall": 0.75,
+          "f1": 0.8333
+        },
+        "any_hazard": {
+          "tp": 20,
+          "fp": 33,
+          "fn": 0,
+          "precision": 0.3774,
+          "recall": 1.0,
+          "f1": 0.5479
+        },
+        "normal_duration_sec": 11.04,
+        "fp_events_in_normal": 2,
+        "ttd_fire_sec": 0.125,
+        "ttd_smoke_sec": 0.833
+      },
+      "phone1.mp4": {
+        "domain": "handheld_outdoor_portrait",
+        "frames_evaluated": 314,
+        "fire": {
+          "tp": 279,
+          "fp": 19,
+          "fn": 12,
+          "precision": 0.9362,
+          "recall": 0.9588,
+          "f1": 0.9474
+        },
+        "smoke": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 296,
+          "precision": 1.0,
+          "recall": 0.0573,
+          "f1": 0.1084
+        },
+        "any_hazard": {
+          "tp": 298,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.949,
+          "f1": 0.9739
+        },
+        "normal_duration_sec": 0.0,
+        "fp_events_in_normal": 0,
+        "ttd_fire_sec": null,
+        "ttd_smoke_sec": null
+      },
+      "phone2.mp4": {
+        "domain": "handheld_garage_portrait",
+        "frames_evaluated": 556,
+        "fire": {
+          "tp": 494,
+          "fp": 0,
+          "fn": 62,
+          "precision": 1.0,
+          "recall": 0.8885,
+          "f1": 0.941
+        },
+        "smoke": {
+          "tp": 22,
+          "fp": 0,
+          "fn": 534,
+          "precision": 1.0,
+          "recall": 0.0396,
+          "f1": 0.0761
+        },
+        "any_hazard": {
+          "tp": 499,
+          "fp": 0,
+          "fn": 57,
+          "precision": 1.0,
+          "recall": 0.8975,
+          "f1": 0.946
+        },
+        "normal_duration_sec": 0.0,
+        "fp_events_in_normal": 0,
+        "ttd_fire_sec": null,
+        "ttd_smoke_sec": null
+      },
+      "phone3.mp4": {
+        "domain": "handheld_outdoor_portrait",
+        "frames_evaluated": 658,
+        "fire": {
+          "tp": 403,
+          "fp": 83,
+          "fn": 102,
+          "precision": 0.8292,
+          "recall": 0.798,
+          "f1": 0.8133
+        },
+        "smoke": {
+          "tp": 12,
+          "fp": 1,
+          "fn": 478,
+          "precision": 0.9231,
+          "recall": 0.0245,
+          "f1": 0.0477
+        },
+        "any_hazard": {
+          "tp": 408,
+          "fp": 83,
+          "fn": 97,
+          "precision": 0.831,
+          "recall": 0.8079,
+          "f1": 0.8193
+        },
+        "normal_duration_sec": 25.5,
+        "fp_events_in_normal": 21,
+        "ttd_fire_sec": 0.5,
+        "ttd_smoke_sec": 3.167
+      },
+      "phone4.mp4": {
+        "domain": "handheld_outdoor_portrait_smoke_only",
+        "frames_evaluated": 172,
+        "fire": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "smoke": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 132,
+          "precision": 1.0,
+          "recall": 0.2326,
+          "f1": 0.3774
+        },
+        "any_hazard": {
+          "tp": 46,
+          "fp": 0,
+          "fn": 126,
+          "precision": 1.0,
+          "recall": 0.2674,
+          "f1": 0.422
+        },
+        "normal_duration_sec": 0.0,
+        "fp_events_in_normal": 0,
+        "ttd_fire_sec": null,
+        "ttd_smoke_sec": null
+      }
+    }
+  },
+  "box_level_evaluation": {
+    "iou_threshold": 0.5,
+    "mAP": 0.6271,
+    "fire": {
+      "tp": 27,
+      "fp": 16,
+      "fn": 9,
+      "precision": 0.6279,
+      "recall": 0.75,
+      "f1": 0.6835,
+      "ap": 0.6658,
+      "iou_threshold": 0.5,
+      "total_gt_boxes": 36
+    },
+    "smoke": {
+      "tp": 12,
+      "fp": 2,
+      "fn": 8,
+      "precision": 0.8571,
+      "recall": 0.6,
+      "f1": 0.7059,
+      "ap": 0.5885,
+      "iou_threshold": 0.5,
+      "total_gt_boxes": 20
+    },
+    "smoke_aux_low_iou": {
+      "tp": 12,
+      "fp": 2,
+      "fn": 8,
+      "precision": 0.8571,
+      "recall": 0.6,
+      "f1": 0.7059,
+      "ap": 0.5885,
+      "iou_threshold": 0.3,
+      "total_gt_boxes": 20
+    }
+  },
+  "benchmark": {
+    "measurement_tag": "MEASURED — Local Host Execution",
+    "hardware_environment": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python_version": "3.11.15",
+      "cpu_processor": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+      "cpu_physical_cores": 4,
+      "cpu_logical_threads": 8,
+      "ram_total_gb": 15.73,
+      "opencv_version": "4.10.0",
+      "numpy_version": "1.26.4",
+      "cuda_available": false,
+      "gpu_name": "None (CPU-only)",
+      "gpu_vram_total_mb": 0.0,
+      "cuda_version": null,
+      "cudnn_version": null,
+      "gpu_driver_version": null,
+      "torch_version": "2.2.2+cpu"
+    },
+    "frames_processed_total": 1851,
+    "frames_benchmarked_post_warmup": 1836,
+    "warmup_frames_excluded": 15,
+    "wall_time_sec": 522.302,
+    "throughput": {
+      "inference_fps": 5.13,
+      "end_to_end_fps": 4.7
+    },
+    "latency_ms": {
+      "decode": {
+        "mean_ms": 17.647,
+        "p95_ms": 24.78,
+        "p99_ms": 32.065
+      },
+      "preprocess": {
+        "mean_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0
+      },
+      "inference": {
+        "mean_ms": 195.085,
+        "p95_ms": 291.525,
+        "p99_ms": 465.796
+      },
+      "postprocess": {
+        "mean_ms": 0.007,
+        "p95_ms": 0.011,
+        "p99_ms": 0.015
+      },
+      "end_to_end": {
+        "mean_ms": 212.739,
+        "p95_ms": 313.829,
+        "p99_ms": 489.756
+      }
+    },
+    "memory_and_utilization": {
+      "ram_baseline_mb": 432.88,
+      "ram_peak_rss_mb": 568.76,
+      "ram_delta_mb": 135.88,
+      "cpu_util_mean_pct": 612.66,
+      "gpu_vram_torch_peak_mb": 0.0,
+      "gpu_vram_nvml_peak_mb": 0.0,
+      "gpu_util_mean_pct": null,
+      "gpu_util_peak_pct": null
+    },
+    "reference_hardware_projection": {
+      "tag": "ESTIMATED — Roofline Projection (from Published T4 TRT FP16 Reference)",
+      "target_hardware": "Intel Core i9 Gen 12th + NVIDIA RTX 3080 Ti (12GB)",
+      "basis": "Local host is CPU-only; anchored on Ultralytics published T4 TRT FP16 latency for yolo11s (2.50 ms @ 640px) scaled to RTX 3080 Ti via Roofline model (+2.0 ms NVDEC/post-process overhead).",
+      "estimated_inference_ms_range": [
+        0.9,
+        1.32
+      ],
+      "estimated_inference_fps_range": [
+        755.7,
+        1111.4
+      ],
+      "estimated_e2e_fps_conservative": 300.9
+    }
+  }
+}

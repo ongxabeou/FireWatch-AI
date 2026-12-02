@@ -1,0 +1,93 @@
+{
+  "video_name": "phone3.mp4",
+  "annotation_protocol": "Keyframe spatial bounding-box GT aligned to 15-frame multiples (verified visually + heavy-teacher consensus).",
+  "frames": {
+    "0": [],
+    "150": [],
+    "300": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          465.7,
+          1273.2,
+          583.9,
+          1351.0
+        ]
+      }
+    ],
+    "600": [],
+    "900": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          841.2,
+          1691.8,
+          948.7,
+          1801.6
+        ]
+      }
+    ],
+    "1500": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          503.8,
+          983.3,
+          733.0,
+          1292.4
+        ]
+      },
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          556.9,
+          1182.6,
+          599.5,
+          1286.1
+        ]
+      }
+    ],
+    "2100": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          196.7,
+          625.0,
+          715.8,
+          986.2
+        ]
+      }
+    ],
+    "2700": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          362.2,
+          350.8,
+          935.1,
+          855.7
+        ]
+      },
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          870.4,
+          439.2,
+          945.7,
+          511.9
+        ]
+      }
+    ],
+    "3150": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          384.3,
+          832.5,
+          783.3,
+          998.9
+        ]
+      }
+    ]
+  }
+}

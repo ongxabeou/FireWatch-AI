@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Deque, Dict, List, Tuple
+import math
 
 from src.models.base import Detection
 from .heuristics import compute_iou
@@ -22,6 +23,7 @@ class TrackState:
     window_size: int
     confirmed: bool = False
     missed_frames: int = 0
+    static_streak: int = 0
     hits_history: Deque[int] = field(default_factory=deque)
     meta: Dict[str, Any] = field(default_factory=dict)
 
@@ -31,6 +33,7 @@ class TrackState:
         raw_conf: float,
         ema_alpha: float,
         high_thresh: float,
+        fast_thresh: float,
         k_confirm: int,
         meta: Dict[str, Any],
     ) -> None:
@@ -38,13 +41,23 @@ class TrackState:
         self.ema_conf = ema_alpha * raw_conf + (1.0 - ema_alpha) * self.ema_conf
         self.missed_frames = 0
         self.meta = dict(meta)
+        if meta.get("penalized_static") or meta.get("penalized_reflective"):
+            self.static_streak += 1
+        else:
+            self.static_streak = 0
+
         self.hits_history.append(1)
         while len(self.hits_history) > self.window_size:
             self.hits_history.popleft()
 
         if not self.confirmed:
-            if sum(self.hits_history) >= k_confirm or self.ema_conf >= high_thresh:
+            if raw_conf >= fast_thresh or (
+                sum(self.hits_history) >= k_confirm and self.ema_conf >= high_thresh
+            ):
                 self.confirmed = True
+        elif self.static_streak >= 3 and self.ema_conf < fast_thresh:
+            # De-confirm objects that have become persistently static/reflective distractors
+            self.confirmed = False
 
     def record_miss(self) -> None:
         self.missed_frames += 1
@@ -56,18 +69,31 @@ class TrackState:
 class TemporalPersistenceFilter:
     """Suppresses transient single-frame FP spikes while stabilizing wind-flickering FN."""
 
-    def __init__(self, cfg: Dict[str, Any]) -> None:
+    def __init__(self, cfg: Dict[str, Any], frame_stride: int = 1) -> None:
         self.enabled = bool(cfg.get("enabled", True))
-        self.window_size = max(1, int(cfg.get("window_size", 8)))
-        self.k_confirm = max(1, int(cfg.get("k_confirm", 5)))
-        self.iou_match_thresh = float(cfg.get("iou_match_thresh", 0.25))
-        self.max_missed_frames = max(0, int(cfg.get("max_missed_frames", 5)))
-        self.ema_alpha = float(cfg.get("ema_alpha", 0.40))
+        stride = max(1, int(frame_stride))
+        base_window = max(1, int(cfg.get("window_size", 8)))
+        base_k = max(1, int(cfg.get("k_confirm", 4)))
+        base_missed = max(0, int(cfg.get("max_missed_frames", 5)))
+        if stride > 1:
+            # Preserve approximately constant wall-clock confirmation window (~0.20-0.35s) under strided sampling
+            scale = math.sqrt(stride)
+            self.window_size = max(3, int(round(base_window / scale)))
+            self.k_confirm = max(2, min(self.window_size, int(round(base_k / scale))))
+            self.max_missed_frames = max(1, int(round(base_missed / scale)))
+            self.iou_match_thresh = max(0.12, float(cfg.get("iou_match_thresh", 0.25)) * 0.75)
+        else:
+            self.window_size = base_window
+            self.k_confirm = base_k
+            self.max_missed_frames = base_missed
+            self.iou_match_thresh = float(cfg.get("iou_match_thresh", 0.25))
+
+        self.ema_alpha = float(cfg.get("ema_alpha", 0.45))
         self.thresholds = cfg.get(
             "thresholds",
             {
-                "fire": {"high": 0.45, "low": 0.25},
-                "smoke": {"high": 0.35, "low": 0.18},
+                "fire": {"fast": 0.72, "high": 0.34, "low": 0.20},
+                "smoke": {"fast": 0.52, "high": 0.22, "low": 0.14},
             },
         )
         self._tracks: List[TrackState] = []
@@ -77,9 +103,12 @@ class TemporalPersistenceFilter:
         self._tracks.clear()
         self._next_track_id = 1
 
-    def _get_thresholds(self, class_name: str) -> Tuple[float, float]:
-        cls_cfg = self.thresholds.get(class_name, {"high": 0.40, "low": 0.22})
-        return float(cls_cfg["high"]), float(cls_cfg["low"])
+    def _get_thresholds(self, class_name: str) -> Tuple[float, float, float]:
+        cls_cfg = self.thresholds.get(class_name, {"fast": 0.70, "high": 0.32, "low": 0.18})
+        high_th = float(cls_cfg.get("high", 0.32))
+        low_th = float(cls_cfg.get("low", 0.18))
+        fast_th = float(cls_cfg.get("fast", max(high_th + 0.25, 0.70)))
+        return fast_th, high_th, low_th
 
     def update(self, detections: List[Detection]) -> List[Detection]:
         if not self.enabled:
@@ -88,7 +117,7 @@ class TemporalPersistenceFilter:
         # Pre-filter by each class's low sustain threshold
         candidates: List[Detection] = []
         for det in detections:
-            _, low_th = self._get_thresholds(det.class_name)
+            _, _, low_th = self._get_thresholds(det.class_name)
             if det.confidence >= low_th:
                 candidates.append(det)
 
@@ -111,12 +140,13 @@ class TemporalPersistenceFilter:
                 continue
             track = self._tracks[t_idx]
             det = candidates[d_idx]
-            high_th, _ = self._get_thresholds(det.class_name)
+            fast_th, high_th, _ = self._get_thresholds(det.class_name)
             track.record_hit(
                 bbox_xyxy=det.bbox_xyxy,
                 raw_conf=det.confidence,
                 ema_alpha=self.ema_alpha,
                 high_thresh=high_th,
+                fast_thresh=fast_th,
                 k_confirm=self.k_confirm,
                 meta=det.meta,
             )
@@ -137,9 +167,12 @@ class TemporalPersistenceFilter:
         for d_idx, det in enumerate(candidates):
             if d_idx in matched_det_indices:
                 continue
-            high_th, _ = self._get_thresholds(det.class_name)
+            fast_th, high_th, _ = self._get_thresholds(det.class_name)
             hits = deque([1], maxlen=self.window_size)
-            is_fast_confirmed = det.confidence >= high_th and self.k_confirm <= 1
+            is_fast_confirmed = det.confidence >= fast_th or (
+                det.confidence >= high_th and self.k_confirm <= 1
+            )
+            static_init = 1 if (det.meta.get("penalized_static") or det.meta.get("penalized_reflective")) else 0
             self._tracks.append(
                 TrackState(
                     track_id=self._next_track_id,
@@ -150,6 +183,7 @@ class TemporalPersistenceFilter:
                     window_size=self.window_size,
                     confirmed=is_fast_confirmed,
                     missed_frames=0,
+                    static_streak=static_init,
                     hits_history=hits,
                     meta=dict(det.meta),
                 )

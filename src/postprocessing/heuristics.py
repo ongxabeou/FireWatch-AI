@@ -126,8 +126,13 @@ class HeuristicFilter:
         self.max_box_area_ratio = float(cfg.get("max_box_area_ratio", 0.95))
         self.static_flicker_filter = bool(cfg.get("static_flicker_filter", True))
         self.min_flicker_energy = float(cfg.get("min_flicker_energy", 3.5))
+        self.min_smoke_flicker_energy = float(cfg.get("min_smoke_flicker_energy", 1.5))
         self.max_conf_for_flicker_check = float(cfg.get("max_conf_for_flicker_check", 0.65))
+        self.max_smoke_conf_for_flicker_check = float(cfg.get("max_smoke_conf_for_flicker_check", 0.45))
         self.flicker_penalty = float(cfg.get("flicker_penalty", 0.55))
+        self.incandescent_check = bool(cfg.get("incandescent_check", True))
+        self.min_incandescent_y_p98 = float(cfg.get("min_incandescent_y_p98", 206.0))
+        self.incandescent_penalty = float(cfg.get("incandescent_penalty", 0.55))
         self.ycbcr_fire_check = bool(cfg.get("ycbcr_fire_check", True))
         self.min_fire_pixel_ratio = float(cfg.get("min_fire_pixel_ratio", 0.08))
         self.ycbcr_penalty = float(cfg.get("ycbcr_penalty", 0.60))
@@ -159,11 +164,12 @@ class HeuristicFilter:
             return None
         return float(np.mean(cv2.absdiff(roi_curr, roi_prev)))
 
-    def _compute_ycbcr_fire_ratio(
+    def _compute_fire_radiometry(
         self,
         frame_bgr: np.ndarray,
         bbox_xyxy: Tuple[float, float, float, float],
-    ) -> float:
+    ) -> Tuple[float, float]:
+        """Return (ycbcr_fire_pixel_ratio, luminance_p98) inside candidate ROI."""
         h, w = frame_bgr.shape[:2]
         x1 = max(0, min(w - 1, int(bbox_xyxy[0])))
         y1 = max(0, min(h - 1, int(bbox_xyxy[1])))
@@ -172,11 +178,12 @@ class HeuristicFilter:
 
         roi = frame_bgr[y1:y2, x1:x2]
         if roi.size == 0:
-            return 0.0
+            return 0.0, 0.0
         ycrcb = cv2.cvtColor(roi, cv2.COLOR_BGR2YCrCb)
         y_ch, cr_ch, cb_ch = cv2.split(ycrcb)
         fire_pixels = (y_ch > 150) & (cr_ch > 135) & (cr_ch > cb_ch + 20)
-        return float(np.mean(fire_pixels))
+        y_p98 = float(np.percentile(y_ch, 98))
+        return float(np.mean(fire_pixels)), y_p98
 
     def apply(self, detections: List[Detection], frame_bgr: np.ndarray) -> List[Detection]:
         h, w = frame_bgr.shape[:2]
@@ -211,12 +218,27 @@ class HeuristicFilter:
                             item.confidence *= self.flicker_penalty
                             item.meta["penalized_static"] = True
 
-                if self.ycbcr_fire_check:
-                    fire_ratio = self._compute_ycbcr_fire_ratio(frame_bgr, item.bbox_xyxy)
+                if self.ycbcr_fire_check or self.incandescent_check:
+                    fire_ratio, y_p98 = self._compute_fire_radiometry(frame_bgr, item.bbox_xyxy)
                     item.meta["ycbcr_fire_ratio"] = round(fire_ratio, 3)
-                    if fire_ratio < self.min_fire_pixel_ratio:
+                    item.meta["luminance_p98"] = round(y_p98, 1)
+                    if self.ycbcr_fire_check and fire_ratio < self.min_fire_pixel_ratio:
                         item.confidence *= self.ycbcr_penalty
                         item.meta["penalized_ycbcr"] = True
+                    if self.incandescent_check and y_p98 < self.min_incandescent_y_p98:
+                        item.confidence *= self.incandescent_penalty
+                        item.meta["penalized_reflective"] = True
+
+            elif item.class_name == "smoke" and item.confidence < self.max_smoke_conf_for_flicker_check:
+                if self.static_flicker_filter:
+                    flicker = self._compute_roi_flicker(
+                        curr_gray_small, self._prev_gray_small, item.bbox_xyxy
+                    )
+                    if flicker is not None:
+                        item.meta["flicker_energy"] = round(flicker, 3)
+                        if flicker < self.min_smoke_flicker_energy:
+                            item.confidence *= self.flicker_penalty
+                            item.meta["penalized_static"] = True
 
             filtered.append(item)
 

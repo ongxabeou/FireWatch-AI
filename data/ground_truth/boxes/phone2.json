@@ -1,0 +1,117 @@
+{
+  "video_name": "phone2.mp4",
+  "annotation_protocol": "Keyframe spatial bounding-box GT aligned to 15-frame multiples (verified visually + heavy-teacher consensus).",
+  "frames": {
+    "0": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          170.1,
+          672.3,
+          506.8,
+          1059.9
+        ]
+      }
+    ],
+    "300": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          250.3,
+          947.0,
+          381.1,
+          1180.6
+        ]
+      },
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          995.0,
+          495.0,
+          1080.0,
+          586.9
+        ]
+      },
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          227.9,
+          1152.7,
+          389.7,
+          1653.4
+        ]
+      }
+    ],
+    "600": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          291.2,
+          1161.6,
+          375.2,
+          1394.7
+        ]
+      },
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          343.6,
+          976.6,
+          517.2,
+          1090.4
+        ]
+      }
+    ],
+    "1200": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          265.1,
+          743.0,
+          691.4,
+          1308.1
+        ]
+      },
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          434.5,
+          650.5,
+          547.8,
+          771.6
+        ]
+      }
+    ],
+    "1800": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          249.5,
+          847.1,
+          716.1,
+          1320.1
+        ]
+      },
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          737.9,
+          911.8,
+          810.1,
+          1080.8
+        ]
+      }
+    ],
+    "2400": [
+      {
+        "class_name": "fire",
+        "bbox_xyxy": [
+          274.9,
+          856.2,
+          592.1,
+          1276.4
+        ]
+      }
+    ]
+  }
+}

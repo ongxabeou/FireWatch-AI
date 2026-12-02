@@ -1,0 +1,79 @@
+{
+  "measurement_tag": "MEASURED — Local Host Execution",
+  "hardware_environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.11.15",
+    "cpu_processor": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz",
+    "cpu_physical_cores": 4,
+    "cpu_logical_threads": 8,
+    "ram_total_gb": 15.73,
+    "opencv_version": "4.10.0",
+    "numpy_version": "1.26.4",
+    "cuda_available": false,
+    "gpu_name": "None (CPU-only)",
+    "gpu_vram_total_mb": 0.0,
+    "cuda_version": null,
+    "cudnn_version": null,
+    "gpu_driver_version": null,
+    "torch_version": "2.2.2+cpu"
+  },
+  "frames_processed_total": 1851,
+  "frames_benchmarked_post_warmup": 1836,
+  "warmup_frames_excluded": 15,
+  "wall_time_sec": 311.896,
+  "throughput": {
+    "inference_fps": 11.71,
+    "end_to_end_fps": 9.78
+  },
+  "latency_ms": {
+    "decode": {
+      "mean_ms": 16.902,
+      "p95_ms": 21.64,
+      "p99_ms": 29.67
+    },
+    "preprocess": {
+      "mean_ms": 0.0,
+      "p95_ms": 0.0,
+      "p99_ms": 0.0
+    },
+    "inference": {
+      "mean_ms": 85.384,
+      "p95_ms": 129.72,
+      "p99_ms": 183.46
+    },
+    "postprocess": {
+      "mean_ms": 0.005,
+      "p95_ms": 0.008,
+      "p99_ms": 0.011
+    },
+    "end_to_end": {
+      "mean_ms": 102.291,
+      "p95_ms": 149.703,
+      "p99_ms": 210.502
+    }
+  },
+  "memory_and_utilization": {
+    "ram_baseline_mb": 338.25,
+    "ram_peak_rss_mb": 468.85,
+    "ram_delta_mb": 130.6,
+    "cpu_util_mean_pct": 667.96,
+    "gpu_vram_torch_peak_mb": 0.0,
+    "gpu_vram_nvml_peak_mb": 0.0,
+    "gpu_util_mean_pct": null,
+    "gpu_util_peak_pct": null
+  },
+  "reference_hardware_projection": {
+    "tag": "ESTIMATED — Roofline Projection (from Published T4 TRT FP16 Reference)",
+    "target_hardware": "Intel Core i9 Gen 12th + NVIDIA RTX 3080 Ti (12GB)",
+    "basis": "Local host is CPU-only; anchored on Ultralytics published T4 TRT FP16 latency for yolov8n (1.47 ms @ 640px) scaled to RTX 3080 Ti via Roofline model (+2.0 ms NVDEC/post-process overhead).",
+    "estimated_inference_ms_range": [
+      0.64,
+      0.94
+    ],
+    "estimated_inference_fps_range": [
+      1062.7,
+      1562.8
+    ],
+    "estimated_e2e_fps_conservative": 340.0
+  }
+}

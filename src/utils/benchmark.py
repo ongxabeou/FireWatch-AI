@@ -52,10 +52,34 @@ def _try_import_pynvml():
 def collect_hardware_info() -> Dict[str, Any]:
     """Collect reproducible host hardware, OS, CUDA, and library version metadata."""
     vm = psutil.virtual_memory()
+    os_str = platform.platform()
+    cpu_name = platform.processor() or platform.machine()
+    if platform.system() == "Windows":
+        try:
+            import sys as _sys
+
+            if hasattr(_sys, "getwindowsversion") and _sys.getwindowsversion().build >= 22000:
+                if os_str.startswith("Windows-10-"):
+                    os_str = os_str.replace("Windows-10-", "Windows-11-", 1)
+        except Exception:
+            pass
+        try:
+            import winreg
+
+            with winreg.OpenKey(
+                winreg.HKEY_LOCAL_MACHINE,
+                r"HARDWARE\DESCRIPTION\System\CentralProcessor\0",
+            ) as key:
+                val, _ = winreg.QueryValueEx(key, "ProcessorNameString")
+                if val and str(val).strip():
+                    cpu_name = str(val).strip()
+        except Exception:
+            pass
+
     info: Dict[str, Any] = {
-        "os": platform.platform(),
+        "os": os_str,
         "python_version": platform.python_version(),
-        "cpu_processor": platform.processor() or platform.machine(),
+        "cpu_processor": cpu_name,
         "cpu_physical_cores": psutil.cpu_count(logical=False),
         "cpu_logical_threads": psutil.cpu_count(logical=True),
         "ram_total_gb": round(vm.total / (1024**3), 2),

@@ -245,7 +245,20 @@ weights/*.pth
 weights/*.onnx
 weights/*.engine
 
-# Generated experiment outputs (reproducible via scripts)
+# Local tool/model caches (Ultralytics & Matplotlib sandbox settings)
+.cache/
+
+# Generated experiment outputs (keep lightweight benchmark/eval reports tracked; ignore heavy raw predictions & videos)
 data/outputs/*
 !data/outputs/.gitkeep
 !data/outputs/README.md
+!data/outputs/*/
+data/outputs/*/*
+!data/outputs/*/benchmark.json
+!data/outputs/*/eval_report.json
+!data/outputs/*/eval_summary.md
+!data/outputs/*/failure_cases/
+data/outputs/*/failure_cases/*
+!data/outputs/*/failure_cases/fp_montage.jpg
+!data/outputs/*/failure_cases/fn_montage.jpg
+!data/outputs/*/failure_cases/failure_cases_manifest.json

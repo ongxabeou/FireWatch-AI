@@ -30,7 +30,7 @@ model:
   device: "auto"                # "auto", "cuda:0", "cpu"
   half: true                    # Use FP16 automatically when running on CUDA
   imgsz: 640
-  conf_raw: 0.15                # Low raw threshold so downstream hysteresis controls gating
+  conf_raw: 0.12                # Low raw threshold so downstream hysteresis controls gating
   iou_raw: 0.60                 # Loose raw NMS; refined by class-aware Soft-NMS downstream
   class_names:
     0: "fire"
@@ -100,8 +100,13 @@ postprocessing:
     max_box_area_ratio: 0.95
     static_flicker_filter: true
     min_flicker_energy: 3.5     # Mean abs pixel diff in ROI; static vests/bollards score lower
+    min_smoke_flicker_energy: 1.5
     max_conf_for_flicker_check: 0.65
+    max_smoke_conf_for_flicker_check: 0.45
     flicker_penalty: 0.55       # Soft penalty factor (safer under handheld camera shake)
+    incandescent_check: true    # Distinguish self-luminous flame core (Y_p98>=206) from reflective hi-vis vests
+    min_incandescent_y_p98: 206.0
+    incandescent_penalty: 0.55
     ycbcr_fire_check: true      # Validate basic YCbCr flame chromaticity for uncertain fire boxes
     min_fire_pixel_ratio: 0.08
     ycbcr_penalty: 0.60
@@ -109,18 +114,20 @@ postprocessing:
   # Stage 3: Dual-Threshold Hysteresis + K-of-N Temporal Persistence + EMA Confidence
   temporal:
     enabled: true
-    window_size: 8              # N frames in sliding confirmation window
-    k_confirm: 5                # K required hits within N frames to confirm alert
+    window_size: 8              # N frames in sliding confirmation window (auto-scaled when stride > 1)
+    k_confirm: 4                # K required hits within N frames to confirm alert
     iou_match_thresh: 0.25      # Track association IoU threshold
     max_missed_frames: 5        # Keep confirmed track alive briefly across wind flicker
-    ema_alpha: 0.40             # EMA smoothing weight for confidence score
+    ema_alpha: 0.45             # EMA smoothing weight for confidence score
     thresholds:
       fire:
-        high: 0.45              # Fast-trigger / track confirmation threshold
-        low: 0.25               # Sustain threshold once confirmed
+        fast: 0.72              # Instant alert confirmation for unmistakable bright fire
+        high: 0.34              # Track confirmation threshold after K-of-N hits
+        low: 0.20               # Sustain threshold once confirmed
       smoke:
-        high: 0.35
-        low: 0.18
+        fast: 0.52              # Instant alert confirmation for dense smoke plumes
+        high: 0.22              # Track confirmation threshold after K-of-N hits
+        low: 0.14               # Sustain threshold for thin/low-contrast smoke (phone4.mp4)
 
 evaluation:
   iou_threshold: 0.50           # Standard PASCAL/COCO AP@50 for box-level evaluation

@@ -1,0 +1,72 @@
+{
+  "video_name": "phone4.mp4",
+  "annotation_protocol": "Keyframe spatial bounding-box GT aligned to 15-frame multiples (verified visually + heavy-teacher consensus).",
+  "frames": {
+    "0": [
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          120.0,
+          760.0,
+          760.0,
+          1580.0
+        ]
+      }
+    ],
+    "150": [
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          0.0,
+          933.0,
+          1080.0,
+          1920.0
+        ]
+      }
+    ],
+    "300": [
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          277.3,
+          826.8,
+          1079.6,
+          1808.7
+        ]
+      }
+    ],
+    "450": [
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          368.0,
+          937.0,
+          759.0,
+          1208.0
+        ]
+      }
+    ],
+    "600": [
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          0.2,
+          996.1,
+          626.5,
+          1392.9
+        ]
+      }
+    ],
+    "750": [
+      {
+        "class_name": "smoke",
+        "bbox_xyxy": [
+          -0.2,
+          935.6,
+          542.0,
+          1396.1
+        ]
+      }
+    ]
+  }
+}

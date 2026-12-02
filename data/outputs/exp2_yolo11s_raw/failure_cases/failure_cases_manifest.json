@@ -1,0 +1,1004 @@
+{
+  "run_name": "exp2_yolo11s_raw",
+  "target_class": "any_hazard",
+  "false_positives": [
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 0,
+      "timestamp_sec": 0.0,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00000_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 110,
+      "timestamp_sec": 4.5833,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00110_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 125,
+      "timestamp_sec": 5.2083,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00125_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 140,
+      "timestamp_sec": 5.8333,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00140_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 155,
+      "timestamp_sec": 6.4583,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00155_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 170,
+      "timestamp_sec": 7.0833,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00170_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 185,
+      "timestamp_sec": 7.7083,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00185_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 200,
+      "timestamp_sec": 8.3333,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00200_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 215,
+      "timestamp_sec": 8.9583,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00215_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 230,
+      "timestamp_sec": 9.5833,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00230_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 245,
+      "timestamp_sec": 10.2083,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00245_FP.jpg"
+    },
+    {
+      "video": "factory3.mp4",
+      "frame_idx": 260,
+      "timestamp_sec": 10.8333,
+      "num_detections": 1,
+      "distractors_context": [
+        "stationary_orange_hivis_jacket",
+        "yellow_helmet",
+        "glossy_floor"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\factory3_f00260_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 30,
+      "timestamp_sec": 1.0002,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00030_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 95,
+      "timestamp_sec": 3.1671,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00095_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 145,
+      "timestamp_sec": 4.8341,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00145_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 385,
+      "timestamp_sec": 12.8353,
+      "num_detections": 2,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00385_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 445,
+      "timestamp_sec": 14.8356,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00445_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 510,
+      "timestamp_sec": 17.0026,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00510_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 560,
+      "timestamp_sec": 18.6695,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00560_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 640,
+      "timestamp_sec": 21.3366,
+      "num_detections": 2,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00640_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 710,
+      "timestamp_sec": 23.6703,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00710_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 750,
+      "timestamp_sec": 25.0038,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00750_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 785,
+      "timestamp_sec": 26.1706,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00785_FP.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 835,
+      "timestamp_sec": 27.8376,
+      "num_detections": 1,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FP\\phone3_f00835_FP.jpg"
+    }
+  ],
+  "false_negatives": [
+    {
+      "video": "factory1.mp4",
+      "frame_idx": 55,
+      "timestamp_sec": 2.2917,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vests",
+        "glossy_concrete_floor_reflection"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory1_f00055_FN.jpg"
+    },
+    {
+      "video": "factory1.mp4",
+      "frame_idx": 60,
+      "timestamp_sec": 2.5,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vests",
+        "glossy_concrete_floor_reflection"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory1_f00060_FN.jpg"
+    },
+    {
+      "video": "factory1.mp4",
+      "frame_idx": 65,
+      "timestamp_sec": 2.7083,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vests",
+        "glossy_concrete_floor_reflection"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory1_f00065_FN.jpg"
+    },
+    {
+      "video": "factory1.mp4",
+      "frame_idx": 70,
+      "timestamp_sec": 2.9167,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vests",
+        "glossy_concrete_floor_reflection"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory1_f00070_FN.jpg"
+    },
+    {
+      "video": "factory1.mp4",
+      "frame_idx": 75,
+      "timestamp_sec": 3.125,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vests",
+        "glossy_concrete_floor_reflection"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory1_f00075_FN.jpg"
+    },
+    {
+      "video": "factory1.mp4",
+      "frame_idx": 80,
+      "timestamp_sec": 3.3333,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vests",
+        "glossy_concrete_floor_reflection"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory1_f00080_FN.jpg"
+    },
+    {
+      "video": "factory1.mp4",
+      "frame_idx": 85,
+      "timestamp_sec": 3.5417,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vests",
+        "glossy_concrete_floor_reflection"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory1_f00085_FN.jpg"
+    },
+    {
+      "video": "factory1.mp4",
+      "frame_idx": 90,
+      "timestamp_sec": 3.75,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vests",
+        "glossy_concrete_floor_reflection"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory1_f00090_FN.jpg"
+    },
+    {
+      "video": "factory1.mp4",
+      "frame_idx": 100,
+      "timestamp_sec": 4.1667,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vests",
+        "glossy_concrete_floor_reflection"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory1_f00100_FN.jpg"
+    },
+    {
+      "video": "factory2.mp4",
+      "frame_idx": 55,
+      "timestamp_sec": 2.2917,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vest",
+        "wooden_pallets"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory2_f00055_FN.jpg"
+    },
+    {
+      "video": "factory2.mp4",
+      "frame_idx": 60,
+      "timestamp_sec": 2.5,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vest",
+        "wooden_pallets"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory2_f00060_FN.jpg"
+    },
+    {
+      "video": "factory2.mp4",
+      "frame_idx": 65,
+      "timestamp_sec": 2.7083,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_hivis_vest",
+        "wooden_pallets"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\factory2_f00065_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 125,
+      "timestamp_sec": 4.1673,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f00125_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 290,
+      "timestamp_sec": 9.6682,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f00290_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 345,
+      "timestamp_sec": 11.5018,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f00345_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 625,
+      "timestamp_sec": 20.8367,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f00625_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 1085,
+      "timestamp_sec": 36.1724,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f01085_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 1105,
+      "timestamp_sec": 36.8392,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f01105_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 1380,
+      "timestamp_sec": 46.0073,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f01380_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 1390,
+      "timestamp_sec": 46.3407,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f01390_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 1415,
+      "timestamp_sec": 47.1742,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f01415_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 1500,
+      "timestamp_sec": 50.008,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f01500_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 1505,
+      "timestamp_sec": 50.1747,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f01505_FN.jpg"
+    },
+    {
+      "video": "phone1.mp4",
+      "frame_idx": 1550,
+      "timestamp_sec": 51.6749,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "yellow_floor_markings"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone1_f01550_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 10,
+      "timestamp_sec": 0.3334,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f00010_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 65,
+      "timestamp_sec": 2.167,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f00065_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 295,
+      "timestamp_sec": 9.8347,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f00295_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 440,
+      "timestamp_sec": 14.6688,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f00440_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 605,
+      "timestamp_sec": 20.1696,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f00605_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 2110,
+      "timestamp_sec": 70.3435,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f02110_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 2160,
+      "timestamp_sec": 72.0104,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f02160_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 2195,
+      "timestamp_sec": 73.1772,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f02195_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 2245,
+      "timestamp_sec": 74.8441,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f02245_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 2455,
+      "timestamp_sec": 81.8451,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f02455_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 2580,
+      "timestamp_sec": 86.0124,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f02580_FN.jpg"
+    },
+    {
+      "video": "phone2.mp4",
+      "frame_idx": 2775,
+      "timestamp_sec": 92.5133,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "camera_shake",
+        "wind_blown_flame"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone2_f02775_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 275,
+      "timestamp_sec": 9.1681,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f00275_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 870,
+      "timestamp_sec": 29.0044,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f00870_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 1050,
+      "timestamp_sec": 35.0053,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f01050_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 1180,
+      "timestamp_sec": 39.3393,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f01180_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 1345,
+      "timestamp_sec": 44.8402,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f01345_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 1755,
+      "timestamp_sec": 58.5089,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f01755_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 2590,
+      "timestamp_sec": 86.3465,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f02590_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 2690,
+      "timestamp_sec": 89.6803,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f02690_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 2845,
+      "timestamp_sec": 94.8478,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f02845_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 3030,
+      "timestamp_sec": 101.0154,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f03030_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 3200,
+      "timestamp_sec": 106.6829,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f03200_FN.jpg"
+    },
+    {
+      "video": "phone3.mp4",
+      "frame_idx": 3285,
+      "timestamp_sec": 109.5167,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_korean_license_plate",
+        "camera_shake",
+        "tiny_ignition_flame",
+        "camera_pan_away_346_839"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone3_f03285_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 0,
+      "timestamp_sec": 0.0,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00000_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 65,
+      "timestamp_sec": 2.167,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00065_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 135,
+      "timestamp_sec": 4.5008,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00135_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 195,
+      "timestamp_sec": 6.5011,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00195_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 250,
+      "timestamp_sec": 8.3348,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00250_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 335,
+      "timestamp_sec": 11.1686,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00335_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 395,
+      "timestamp_sec": 13.169,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00395_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 460,
+      "timestamp_sec": 15.336,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00460_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 520,
+      "timestamp_sec": 17.3364,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00520_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 660,
+      "timestamp_sec": 22.0038,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00660_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 795,
+      "timestamp_sec": 26.5046,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00795_FN.jpg"
+    },
+    {
+      "video": "phone4.mp4",
+      "frame_idx": 855,
+      "timestamp_sec": 28.505,
+      "num_detections": 0,
+      "distractors_context": [
+        "yellow_black_safety_bollards",
+        "low_contrast_white_smoke_on_gray_concrete"
+      ],
+      "saved_image": "d:\\projects\\FireWatch-AI\\data\\outputs\\exp2_yolo11s_raw\\failure_cases\\FN\\phone4_f00855_FN.jpg"
+    }
+  ]
+}

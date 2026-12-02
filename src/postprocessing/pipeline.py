@@ -27,8 +27,11 @@ class PostProcessingPipeline:
         self.nms_soft_sigma = float(nms_cfg.get("soft_sigma", 0.50))
         self.nms_min_score = float(nms_cfg.get("min_score_after_nms", 0.12))
 
+        frame_stride = int(cfg.get("video", {}).get("frame_stride", 1))
         self.heuristic_filter = HeuristicFilter(pp_cfg.get("heuristics", {}))
-        self.temporal_filter = TemporalPersistenceFilter(pp_cfg.get("temporal", {}))
+        self.temporal_filter = TemporalPersistenceFilter(
+            pp_cfg.get("temporal", {}), frame_stride=frame_stride
+        )
 
     def reset(self) -> None:
         self.heuristic_filter.reset()

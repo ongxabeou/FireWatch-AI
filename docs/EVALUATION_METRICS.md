@@ -1,6 +1,6 @@
 # Evaluation Metrics & Benchmarking Protocol — Task A1 (Fire & Smoke Detection)
 
-Tài liệu này quy định chuẩn mực đo lường định lượng cho bài toán **A1: Fire & Smoke Detection**, đảm bảo mọi chỉ số (Precision, Recall, F1, mAP, FAR, TTD, FPS, GPU VRAM, GPU Utilization, RAM) đều **xác minh được, không mơ hồ và có thể tái lập 100%** thông qua script [`evaluation/evaluate.py`](file:///d:/projects/ORBRO-Vina/evaluation/evaluate.py).
+Tài liệu này quy định chuẩn mực đo lường định lượng cho bài toán **A1: Fire & Smoke Detection**, đảm bảo mọi chỉ số (Precision, Recall, F1, mAP, FAR, TTD, FPS, GPU VRAM, GPU Utilization, RAM) đều **xác minh được, không mơ hồ và có thể tái lập 100%** thông qua script [`evaluation/evaluate.py`](../evaluation/evaluate.py).
 
 ---
 
