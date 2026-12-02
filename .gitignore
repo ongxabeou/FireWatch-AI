@@ -262,3 +262,6 @@ data/outputs/*/failure_cases/*
 !data/outputs/*/failure_cases/fp_montage.jpg
 !data/outputs/*/failure_cases/fn_montage.jpg
 !data/outputs/*/failure_cases/failure_cases_manifest.json
+
+requirement.md
+AI_LOG_TEMPLATE.md
